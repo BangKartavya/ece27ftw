@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor Form</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+h1 { text-align: center; color: #0073e6; margin-bottom: 30px; }
+form { max-width: 600px; margin: 0 auto 50px auto; background: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+label { display: block; margin: 15px 0 5px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="tel"] { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #ccc; font-size: 1em; box-sizing: border-box; }
+button { width: 100%; padding: 15px; margin-top: 25px; background: #0073e6; color: #fff; font-size: 1.1em; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+button:hover { background: #005bb5; }
+#error { text-align: center; background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; margin-bottom: 15px; display: none; }
+@media (max-width: 600px) { form { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<h1>Visitor Form</h1>
+<div id="error"></div>
+
+<form id="visitorForm">
+    <label for="name">Full Name *</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="center">Center Name *</label>
+    <input type="text" id="center" name="center" required>
+
+    <label for="city">City *</label>
+    <input type="text" id="city" name="city" required>
+
+    <label for="mobile">Mobile Number *</label>
+    <input type="tel" id="mobile" name="mobile" required>
+
+    <label for="email">Email ID *</label>
+    <input type="email" id="email" name="email" required>
+
+    <label id="captchaLabel" for="captcha"></label>
+    <input type="text" id="captcha" name="captcha" required>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+// Generate random math CAPTCHA
+function generateCaptcha() {
+    let num1 = Math.floor(Math.random() * 9) + 1;
+    let num2 = Math.floor(Math.random() * 9) + 1;
+    let op = Math.random() < 0.5 ? '+' : '-';
+    window.captchaAnswer = op === '+' ? num1 + num2 : num1 - num2;
+    document.getElementById('captchaLabel').innerText = `What is ${num1} ${op} ${num2}? *`;
+}
+generateCaptcha();
+
+// Google Apps Script URL (updated)
+const scriptURL = 'https://script.google.com/macros/s/AKfycbz65sAo1ta-_FwGduZXWDbWW6tseGmKmagl05kjrhTk8oekjnXyYpIAcGkaCRAoKKlY/exec';
+
+document.getElementById('visitorForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errorDiv = document.getElementById('error');
+    errorDiv.style.display = 'none';
+
+    const name = document.getElementById('name').value.trim();
+    const center = document.getElementById('center').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const captcha = document.getElementById('captcha').value.trim();
+
+    if (!name || !center || !city || !mobile || !email || !captcha) {
+        errorDiv.innerText = "Please fill all required fields!";
+        errorDiv.style.display = 'block';
+        return;
+    }
+
+    if (parseInt(captcha) !== window.captchaAnswer) {
+        errorDiv.innerText = "Incorrect answer to the CAPTCHA!";
+        errorDiv.style.display = 'block';
+        generateCaptcha();
+        return;
+    }
+
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Submitting...";
+
+    try {
+        const response = await fetch(scriptURL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({name, center, city, mobile, email})
+        });
+        const result = await response.json();
+        if (result.result === "success") {
+            window.location.href = 'final.html?token=success123';
+        } else {
+            throw new Error(result.message || "Unknown error");
+        }
+    } catch (err) {
+        errorDiv.innerText = "Error submitting form! Try again.";
+        errorDiv.style.display = 'block';
+        console.error(err);
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit";
+        generateCaptcha();
+    }
+});
+</script>
+
+</body>
+</html>

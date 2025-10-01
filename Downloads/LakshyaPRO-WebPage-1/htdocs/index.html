@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Nightmares</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    background: #f9f9f9;
+}
+
+h1 {
+    background: #e6f2ff;  
+    color: #0073e6;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+    font-size: 1.6em;
+    border-bottom: 2px solid #0073e6;
+}
+
+section {
+    margin-top: 20px;
+}
+
+.nightmare {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    color: #333;
+}
+
+.nightmare:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.nightmare img {
+    max-width: 150px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    left: -20px; /* overlap left edge */
+}
+
+.nightmare-content {
+    flex: 1;
+    padding-left: 10px;
+}
+
+.nightmare-title {
+    font-size: 1.2em;
+    color: #b30000;
+    margin-bottom: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nightmare-badge {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    animation: pulse 2s infinite;
+}
+
+/* Gradient backgrounds */
+.nightmare.ghost { background: linear-gradient(135deg, #ffcccc, #ffe6e6); }
+.nightmare.nomeeting { background: linear-gradient(135deg, #ffd9b3, #fff0e6); }
+.nightmare.gift { background: linear-gradient(135deg, #fff2b3, #fff9e6); }
+.nightmare.selective { background: linear-gradient(135deg, #b3daff, #e6f3ff); }
+.nightmare.multispecialty { background: linear-gradient(135deg, #d9b3ff, #f0e6ff); }
+.nightmare.messaging { background: linear-gradient(135deg, #b3ffd9, #e6fff2); }
+
+/* Badge colors */
+.badge-ghost { background: #ff4d4d; }
+.badge-nomeeting { background: #ff944d; }
+.badge-gift { background: #ffdb4d; }
+.badge-selective { background: #4da6ff; }
+.badge-multispecialty { background: #b84dff; }
+.badge-messaging { background: #4dff88; }
+
+/* Pulse animation */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.btn {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 30px;
+    background: #0073e6;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    width: 250px;
+}
+
+@media (max-width: 600px) {
+    .nightmare {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+    .nightmare img {
+        left: 0;
+        margin-bottom: 10px;
+    }
+    .nightmare-content {
+        padding-left: 0;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Nightmares of Marketing Team Handling</h1>
+
+<section>
+
+<article class="nightmare ghost">
+    <img src="images/Ghost.jpg" alt="Marketing nightmare: meeting with non-existent doctor">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-ghost"></span>Meeting With A Dead/Non-Existent Dr</div>
+        <p>
+        “For two years, I trusted my marketing person, believing he was building real relationships for our growth. 
+        Today I find out he was shamelessly fabricating stories about a doctor who had already left this world 2 years ago. 
+        This is not just laziness. This is deliberate betrayal. Business loss I can tolerate, but breaking trust is unforgivable. 
+        Such people should have no place in my team. 
+        From now on, every activity will be tracked, verified, and made transparent. 
+        BUT WHAT IS THE SOLUTION?”
+        </p>
+    </div>
+</article>
+
+<article class="nightmare nomeeting">
+    <img src="images/NoMeeting3.jpg" alt="Marketing nightmare: doctor not met">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-nomeeting"></span>Not At All Meeting With Dr</div>
+        <p>
+        “Month after month, every report claimed ‘doctor was unavailable.’ Today I discovered the doctor was ready, 
+        but the visits never happened. I’ve been paying for excuses, not results and that ends now. 
+        From this point forward, every visit, every follow-up, every activity will be tracked, verified, and reported transparently. 
+        I will no longer tolerate laziness or deceit in the name of work. Our growth depends on accountability, not excuses. 
+        BUT WHAT IS THE SOLUTION?”
+        </p>
+    </div>
+</article>
+
+<article class="nightmare gift">
+    <img src="images/NoGift.jpg" alt="Marketing nightmare: gifts not delivered on time">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-gift"></span>Not Giving Gifts On Time</div>
+        <p>
+        “I personally entrusted gifts to my marketing person for our referral doctors. 
+        He failed — nearly half were never delivered, and the few that did arrive were so late they meant nothing. 
+        This isn’t carelessness; it’s blatant disrespect for my trust, the doctors, and our center’s reputation. 
+        Such incompetence and negligence will no longer be tolerated — from now on, every task will be tracked, 
+        verified, and executed properly, or it won’t happen at all. 
+        BUT WHAT IS THE SOLUTION?”
+        </p>
+    </div>
+</article>
+
+<article class="nightmare selective">
+    <img src="images/SelectiveMeeting.jpg" alt="Marketing nightmare: selective doctor meetings">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-selective"></span>Meeting Not All But Selective Doctors</div>
+        <p>
+        “I assigned a large number of doctors to be met daily, trusting my marketing person to cover them all. 
+        Yet he chose to meet only a few — those nearby or whom he felt comfortable with — while ignoring the rest completely. 
+        This is outright laziness and deceit, wasting our time, our effort, and the trust I placed in him. 
+        I was funding comfort and convenience, not results, for far too long. From now on, every visit will be tracked and verified — 
+        I will no longer tolerate selective effort or betrayal of trust. 
+        BUT WHAT IS THE SOLUTION?”
+        </p>
+    </div>
+</article>
+
+<article class="nightmare multispecialty">
+    <img src="images/Multispecialty1.jpg" alt="Marketing nightmare: multiple specialities tracking issue">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-multispecialty"></span>Centers Having Multiple Specialities</div>
+        <p>
+        "I have a Diagnostic center with multiple specialities like Radiology (USG, X-Ray, CT, MRI), Cardiology, Pathology, Histo/Cytology etc.. 
+        Is there any specific software solution which can track my PRO team who visit different referral doctors regarding 
+        these specialities and I just can figure out the interests of my referral doctor in each of my specialities?"
+        </p>
+    </div>
+</article>
+
+<article class="nightmare messaging">
+    <img src="images/TextMessage.jpg" alt="Marketing nightmare: instant messaging integration">
+    <div class="nightmare-content">
+        <div class="nightmare-title"><span class="nightmare-badge badge-messaging"></span>Integration With Instant Messaging</div>
+        <p>
+        "No birthday or anniversary shall go without wishing. 
+        Every visit to referral doctor shall be stamped with a suitable automatic message for transparency. 
+        Every visit should be geographically tagged and monitored. 
+        BUT WHAT IS THE SOLUTION?”
+        </p>
+    </div>
+</article>
+
+<a href="visitor-form.html" class="btn">Click here to know the solution</a>
+
+</section>
+
+</body>
+</html>

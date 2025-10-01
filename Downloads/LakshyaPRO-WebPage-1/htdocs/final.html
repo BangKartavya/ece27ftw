@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Software Solutions</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 20px; line-height: 1.6; background: #f9f9f9; }
+h1 { color: #0073e6; text-align: center; margin-bottom: 20px; }
+.module { background: #fff; border-radius: 8px; padding: 15px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.module-title { font-weight: bold; font-size: 1.2em; margin-bottom: 8px; }
+.module-features { margin-left: 20px; }
+.contact, .demo { background: #fff; border-radius: 8px; padding: 15px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.btn { padding: 12px 20px; background: #25d366; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+#captchaBox { margin-top: 15px; }
+</style>
+
+<script>
+// Token protection
+(function(){
+    const params = new URLSearchParams(window.location.search);
+    if(params.get("token") !== "success123"){
+        alert("You must fill the visitor form first!");
+        window.location.href = "visitor-form.html";
+    }
+})();
+
+// WhatsApp demo
+function sendDemoRequest(){
+    let answer = document.getElementById("captcha").value.trim();
+    if(answer === "7"){ // captcha: 3+4
+        let msg = encodeURIComponent("Hello, I want to schedule a demo of your software.");
+        window.open("https://wa.me/919826829629?text="+msg, "_blank");
+    } else {
+        alert("❌ Wrong answer! Solve captcha correctly.");
+    }
+}
+</script>
+
+</head>
+<body>
+
+<h1>✅ Our Software Solutions</h1>
+
+<div class="module">
+    <div class="module-title">Hospital Management Software</div>
+    <ul class="module-features">
+        <li>Patient registration & appointment scheduling</li>
+        <li>Module-wise reports & dashboards</li>
+        <li>Automated billing and invoicing</li>
+    </ul>
+</div>
+
+<div class="module">
+    <div class="module-title">Pathology & Lab Software</div>
+    <ul class="module-features">
+        <li>Test management & results tracking</li>
+        <li>Integration with diagnostic instruments</li>
+        <li>Patient report automation</li>
+    </ul>
+</div>
+
+<div class="module">
+    <div class="module-title">Marketing PRO Utility</div>
+    <ul class="module-features">
+        <li>PRO team tracking and reporting</li>
+        <li>Referral doctor interest analytics</li>
+        <li>Sales & conversion tracking</li>
+    </ul>
+</div>
+
+<div class="module">
+    <div class="module-title">Hello WhatsApp Utility</div>
+    <ul class="module-features">
+        <li>WhatsApp messaging automation</li>
+        <li>Broadcast messages to clients or doctors</li>
+        <li>Quick follow-up management</li>
+    </ul>
+</div>
+
+<div class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@yourcompany.com<br>Phone: +91 9826829629</p>
+</div>
+
+<div class="demo">
+    <h2>Schedule a Demo</h2>
+    <div id="captchaBox">
+        <label>Solve to continue: 3 + 4 = </label>
+        <input type="text" id="captcha" size="3">
+        <button class="btn" onclick="sendDemoRequest()">Schedule a Demo</button>
+    </div>
+</div>
+
+</body>
+</html>
